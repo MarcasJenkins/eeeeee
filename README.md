@@ -96,7 +96,7 @@
  - **项目赞助**: 顾陌 QQ[2102919229](https://gumowl.com)
  - **服务器提供商**: 嘉维云 QQ[511999671](https://www.vpsf.net)
 
-### 展示图
+## 展示图
 
 ![展示图](/picture/pc-1.png)
 ![展示图](/picture/pc-2.png)
