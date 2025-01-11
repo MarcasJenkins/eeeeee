@@ -75,8 +75,6 @@ $(document).ready(function (e) {
 		let obj = {}
 		$.each(formArrayInfo, function (_index, item) {
 			obj[item.name] = item.value || ''
-			console.log(obj);
-			
 		})
 
 		const jsonStr = JSON.stringify(obj)
@@ -96,6 +94,7 @@ $(document).ready(function (e) {
 			}
 
 			showNotify(msg, 'success', 5000, 'mdi mdi-emoticon-happy', 'top', 'right')
+			getConfig()
 		} catch (error) {
 			showNotify('服务器有误', 'danger', 5000, 'mdi mdi-alert', 'top', 'right')
 			console.error('服务器有误: ', error)
