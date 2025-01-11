@@ -22,6 +22,20 @@
 - 支持修改演示站
 ...
 
+### 展示图
+
+![展示图](/picture/pc-1.png)
+![展示图](/picture/pc-2.png)
+![展示图](/picture/pc-3.png)
+![展示图](/picture/pc-4.png)
+![展示图](/picture/pc-5.png)
+![展示图](/picture/pc-6.png)
+![展示图](/picture/pc-7.png)
+![展示图](/picture/pc-8.png)
+![展示图](/picture/pc-9.png)
+![展示图](/picture/pc-10.png)
+![展示图](/picture/pc-11.png)
+
 ### 技术栈
 
 1. 本项目是基于 **Node.js**、**Vue3** 和 **MySQL** 开发的。
