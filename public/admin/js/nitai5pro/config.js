@@ -17,7 +17,7 @@ async function getConfig() {
 		const { domain, adminKey } = data
 
 		const http = location.protocol === 'https:' ? 'https' : 'http'
-		const url = `${http}//${domain}/admin/login.html${adminKey ? `?adminKey=${adminKey}` : ''}`
+		const url = `${http}://${domain}/admin/login.html${adminKey ? `?adminKey=${adminKey}` : ''}`
 		
 		$('#textAddress').text(url).prop('href', `./login.html${adminKey ? `?adminKey=${adminKey}` : ''}`)
 		
