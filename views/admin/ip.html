@@ -33,13 +33,13 @@
 							<a class="btn btn-info me-1" href="JavaScript:;" onclick="getIp('aDay')"><i class="mdi mdi-eye"></i> 昨日IP</a>
 							<a class="btn btn-purple me-1" href="JavaScript:;" onclick="getIp('all')"><i class="mdi mdi-eye"></i> 所有访问IP</a>
 						</div>
-						<div class="table-responsive">
+						<div class="table-responsive" id="loading-dom">
 							<table class="table table-bordered">
 								<thead>
 									<tr class="text-center">
 										<th>编号</th>
-										<th>ip</th>
-										<th>ua</th>
+										<th>访问IP</th>
+										<th>操作系统</th>
 										<th>访问时间</th>
 										<th>操作</th>
 									</tr>
@@ -63,6 +63,10 @@
 	<script type="text/javascript" src="/admin/js/dayjs/timezone.js"></script>
 	<!--引入notify插件js-->
 	<script type="text/javascript" src="/admin/js/bootstrap-notify.min.js"></script>
+	<!-- 引入ua识别插件 -->
+	<script type="text/javascript" src="/admin/js/ua-parser.min.js"></script>
+	<!--引入loading插件js-->
+	<script type="text/javascript" src="/admin/js/lyear-loading.js"></script>
 	<script type="text/javascript" src="/admin/js/main.min.js"></script>
 	<script type="text/javascript" src="/admin/js/nitai5pro/ip.js"></script>
 </body>
