@@ -31,7 +31,7 @@ async function getAddress(ipArray) {
 	})
 	
 	try {
-		const response = await fetch('http://ip-api.com/batch?lang=zh-CN', {
+		const response = await fetch('https://api.xfyun.club/getip/index.php', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -41,11 +41,7 @@ async function getAddress(ipArray) {
 
 		const data = await response.json()
 
-		if (response.ok) {
-			return { code: 200, data, msg: '获取成功' }
-		} else {
-			return { code: 400, data: data, msg: '获取失败' }
-		}
+		return data
 	} catch (error) {
 		console.error('接口有误:', error)
 		return { code: 500, data: error, msg: '接口有误' }
