@@ -104,6 +104,15 @@
 										</select>
 									</div>
 									<div class="mb-3">
+										<label class="thematicPattern">主题切换</label>
+										<select class="form-control selectpicker" name="thematicPattern" id="thematicPattern">
+											<option value="auto">默认</option>
+											<option value="day">白天</option>
+											<option value="night">夜间</option>
+										</select>
+										<small class="form-text">默认: 根据时间或者用户操作变化，第一次访问是白天模式</small>
+									</div>
+									<div class="mb-3">
 										<label class="web_site_isOn">网站开关</label>
 										<select class="form-control selectpicker" name="isOn" id="web_site_isOn">
 											<option value="1">开启</option>
@@ -122,6 +131,15 @@
 										<label for="web_site_captchaKey" class="form-label">极验行为验证KEY</label>
 										<input class="form-control" type="text" id="web_site_captchaKey" name="captchaKey" placeholder="请输入geetestKEY">
 										<small class="form-text">极验key, 不需要行为验证无需填写</small>
+									</div>
+									<div class="mb-3" style="display: none;">
+										<a class="btn btn-secondary me-1" href="JavaScript:;" id="testBehaviorVerification" rel="noopener noreferrer">行为验证测试</a>
+										<div class="gallery-grid mt-3">
+											<a class="gallery-item" href="JavaScript:;">
+												<img class="lazyload" data-src="./images/xingweiyanzheng.png" alt="行为验证" style="width: 200px;">
+											</a>
+										</div>
+										<small class="form-text">如果点击后没有显示滑动模块就代表行为验证的ID错误</small>
 									</div>
 								</div>
 								<div class="tab-pane fade" id="personal" aria-labelledby="basic-personal">
@@ -207,6 +225,8 @@
 	<script type="text/javascript" src="/admin/js/jquery.min.js"></script>
 	<script type="text/javascript" src="/admin/js/popper.min.js"></script>
 	<script type="text/javascript" src="/admin/js/bootstrap.min.js"></script>
+	<!-- 懒加载插件 -->
+	<script type="text/javascript" src="/admin/js/lazyload.min.js"></script>
 	<!--日期选择器js-->
 	<script type="text/javascript" src="/admin/js/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
 	<script type="text/javascript" src="/admin/js/bootstrap-datepicker/locales/bootstrap-datepicker.zh-CN.min.js"></script>
@@ -223,6 +243,7 @@
 	<script type="text/javascript" src="/admin/js/bootstrap-select/i18n/defaults-zh_CN.min.js"></script>
 	<script type="text/javascript" src="/admin/js/upload.js"></script>
 	<script type="text/javascript" src="/admin/js/main.min.js"></script>
+	<script type="text/javascript" src="/assets/js/gt4.min.js"></script>
 	<script type="text/javascript" src="/admin/js/nitai5pro/config.js"></script>
 </body>
 

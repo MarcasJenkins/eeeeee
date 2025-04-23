@@ -2,9 +2,9 @@ var loader
 
 // 返回开发年份
 function getYears(developmentYear) {
-    const date = new Date()
-    const newYear = developmentYear !== date.getFullYear() ? developmentYear + ' - ' + date.getFullYear() : developmentYear
-    return newYear
+	const date = new Date()
+	const newYear = developmentYear !== date.getFullYear() ? developmentYear + ' - ' + date.getFullYear() : developmentYear
+	return newYear
 }
 
 $('#developmentYear').text(getYears(2025))
@@ -37,6 +37,47 @@ $(document).ajaxStart(function () {
 		$('button:submit').html('立即登录').attr('disabled', false)
 	}
 })
+
+function getUrlParams() {
+	const search = window.location.search.substring(1)
+	const params = {}
+
+	if (!search) return params
+
+	search.split('&').forEach(param => {
+		let [key, value] = param.split('=')
+		key = safeDecode(key)
+		value = typeof value === 'undefined' ? '' : safeDecode(value)
+
+		// 合并重复参数为数组
+		if (params.hasOwnProperty(key)) {
+			params[key] = [].concat(params[key], value)
+		} else {
+			params[key] = value
+		}
+	})
+
+	return params
+}
+
+function safeDecode(component) {
+	try {
+		return decodeURIComponent(component.replace(/\+/g, ' '))
+	} catch {
+		return component
+	}
+}
+
+const params = getUrlParams()
+const $loginKeyDiv = $('#loginKeyDiv')
+
+if (params['adminKey']) {
+	console.log(params['adminKey'])
+	$('#adminKey').val(params['adminKey'])
+	$loginKeyDiv.show()
+} else {
+	$loginKeyDiv.remove()
+}
 
 $('.signin-form').on('submit', function (event) {
 	let that = this

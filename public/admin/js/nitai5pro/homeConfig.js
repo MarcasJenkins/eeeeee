@@ -1,4 +1,66 @@
+const configapiPath = '/api/config/'
 const apiPath = '/api/navigation/'
+
+const $homeIframe = $('#homeIframe')
+const $configForm = $('#configForm')
+
+async function getConfigForm() {
+	try {
+		const { code, msg, data } = await $.ajax({
+			url: configapiPath + 'getHomeContentShowOrHidden',
+			type: 'GET',
+		})
+		
+		if (code !== 200) {
+			showNotify(msg, 'danger', 5000, 'mdi mdi-alert', 'top', 'right')
+			return
+		}
+
+		for (const [key, value] of Object.entries(data)) {
+			const isOn = Number(value) > 0 ? 'On' : 'Off'
+			$(`#${key}${isOn}`).prop('selected', true)
+		}
+	} catch (error) {
+		showNotify('服务器有误', 'danger', 5000, 'mdi mdi-alert', 'top', 'right')
+		console.error('服务器有误: ', error)
+	}
+}
+
+$configForm.on('submit', function (e) {
+	e.preventDefault()
+	
+	const formData = $(this).serializeArray()
+
+	const formObject = formData.reduce((acc, { name, value }) => {
+		acc[name] = acc[name] !== undefined 
+			? [...[acc[name]].flat(), Number(value)] 
+			: Number(value)
+		return acc
+	}, {})
+
+	$.ajax({
+		url: `${configapiPath}changeHomeContentShowOrHidden`,
+		data: JSON.stringify(formObject),
+		type: 'POST',
+		dataType: 'json',
+		async: false,
+		contentType: 'application/json',
+		success: function(res) {
+			const { code, msg } = res
+			if (code !== 200) {
+				showNotify(msg, 'warning', 5000, 'mdi mdi-alert', 'top', 'right')
+				return
+			}
+			showNotify(msg, 'success', 5000, 'mdi mdi-alert', 'top', 'right')
+			getConfigForm()
+			$homeIframe.attr('src', $homeIframe.attr('src'))
+		},
+		error: function(error) {
+			console.error('服务器有误: ', error);
+			showNotify('服务器有误', 'danger', 5000, 'mdi mdi-alert', 'top', 'right')
+		}
+	})
+})
 
 async function get() {
 	const $siteTable = $('#siteTable')
@@ -24,11 +86,11 @@ async function get() {
 				<tr class="text-center align-middle">
 					<td>${item.id}</td>
 					<td>
-						${item.icon ? `<img class="lazyload" data-src="${item.icon}" style="height: 30px;">` : '<p style="height: 100px; line-height: 100px;">跳转</p>'}
+						${item.icon ? `<img class="lazyload" data-src="${item.icon}" style="height: auto; max-width: 30px;">` : '<p style="height: 100px; line-height: 100px;">跳转</p>'}
 					</td>
 					<td>${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.link}</a>` : '不跳转'}</td>
 					<td>
-						${item.pic ? `<img class="lazyload" data-src="${item.pic}" style="height: 100px;">` : '<p style="height: 100px; line-height: 100px;">跳转</p>'}
+						${item.pic ? `<img class="lazyload" data-src="${item.pic}" style="max-height: 100px; min-width: 60px;">` : '<p style="height: 100px; line-height: 100px;">跳转</p>'}
 					</td>
 					<td>
 						<div class="btn-group btn-group-sm">
@@ -58,6 +120,8 @@ async function get() {
 			rootMargin: '100px',
 			threshold: 0
 		})
+		// 渲染工具
+		renderTooltip()
 	} catch (error) {
 		showNotify('服务器有误', 'danger', 5000, 'mdi mdi-alert', 'top', 'right')
 		console.error('服务器有误: ', error)
@@ -312,5 +376,6 @@ function del(id) {
 
 $(document).ready(function (e) {
 	$('input, textarea').attr('autocomplete', 'off')
+	getConfigForm()
 	get()
 })
