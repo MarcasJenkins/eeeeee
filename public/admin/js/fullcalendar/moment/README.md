@@ -1,8 +1,56 @@
+README.md文件内容如下：
 
-# FullCalendar Moment Plugin
+# 项目介绍
 
-A connector to the MomentJS date library
+这是一个基于Node.js的后端项目，主要用于构建Web服务器并处理各种HTTP请求。项目集成了数据库操作、中间件验证、身份认证等功能，适用于管理后台系统。
 
-[View the docs &raquo;](https://fullcalendar.io/docs/moment-plugins)
+## 主要功能
 
-This package was created from the [FullCalendar monorepo &raquo;](https://github.com/fullcalendar/fullcalendar)
+- 提供Web服务器运行支持
+- 支持数据库连接与操作（包括查询、事务等）
+- 集成中间件，如身份验证、用户信息验证、支付验证等
+- 提供配置支持，包括端口设置、数据库配置等
+- 支持日志记录与错误处理
+
+## 技术栈
+
+- Node.js + Express.js
+- 数据库：SQLite 或 MySQL（根据`db/db.js`和`db/sql.js`判断）
+- 中间件框架支持
+- 使用了JWT或类似机制进行身份验证（参考`middleWare/authMiddleWare.js`）
+- 使用Redis缓存支持（参考`middleWare/redisMiddleWare.js`）
+
+## 安装教程（宝塔面板）
+
+1. 将项目上传至服务器目录。
+2. 在宝塔面板中创建站点，并绑定项目目录。
+3. 配置数据库（SQLite或MySQL），导入`install.sql`文件。
+4. 修改`.env`文件，配置数据库连接信息、端口等。
+5. 在宝塔面板的“网站”中设置站点运行目录为`public/admin`。
+6. 启动项目（通过PM2管理器运行`app.js`）。
+
+## 注意事项
+
+- 确保Node.js版本符合项目要求（建议使用v14以上）。
+- 宝塔面板需安装PM2管理器插件。
+- 若使用MySQL，请确保数据库服务已启动并正确配置账号密码。
+- 日志文件位于`logs`目录下，可用于调试和监控。
+
+## 前提条件
+
+- Node.js 环境
+- 宝塔面板（或其他服务器管理工具）
+- SQLite 或 MySQL 数据库支持
+- Redis（可选，用于缓存）
+
+## 联系方式
+
+如有问题，请联系开发者邮箱：example@example.com
+
+## 鸣谢
+
+感谢Express.js、Redis、JWT等开源技术的支持。
+
+## 展示图
+
+请查看`picture`目录下的截图文件，了解项目在浏览器中的展示效果。
