@@ -13,6 +13,8 @@ module.exports = {
 	password: '',
 	// 连接池数量 (1-15之间选择)
 	poolSize: 5,
+	// redis 数据库索引 (默认0)
+	database: 0,
 	// socket 配置
 	socket: {
 		// 重试策略
